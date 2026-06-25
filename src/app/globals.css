@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* ─── CRITICAL: Enable class-based dark mode for Tailwind v4 ─── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #CA8A04;
+  --color-accent-600: #b47903;
+  --color-accent-700: #92400e;
+
+  --color-luxury-50: #fafaf9;
+  --color-luxury-100: #f5f5f4;
+  --color-luxury-200: #e7e5e4;
+  --color-luxury-300: #d6d3d1;
+  --color-luxury-400: #a8a29e;
+  --color-luxury-500: #78716c;
+  --color-luxury-600: #57534e;
+  --color-luxury-700: #44403c;
+  --color-luxury-800: #292524;
+  --color-luxury-900: #1c1917;
+  --color-luxury-950: #0c0a09;
+
+  --color-surface-50: #fafaf9;
+  --color-surface-100: #f5f5f4;
+  --color-surface-200: #e7e5e4;
+  --color-surface-700: #1c1917;
+  --color-surface-800: #110f0d;
+  --color-surface-900: #0a0908;
+  --color-surface-950: #050403;
+
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant', ui-serif, Georgia, serif;
+}
+
+/* ─── Base styles ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 dark:bg-surface-950 dark:text-gray-100 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-surface-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-gray-400 dark:bg-gray-600; }
+
+/* ─── Selection ─── */
+::selection {
+  @apply bg-primary-500/20 text-primary-900 dark:text-primary-100;
+}
+
+/* ─── Focus ring ─── */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* ─── Glassmorphism utility ─── */
+.glass {
+  @apply bg-white/70 dark:bg-surface-900/70 backdrop-blur-2xl border border-white/30 dark:border-white/5;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-surface-800/80 backdrop-blur-xl border border-white/40 dark:border-white/5 shadow-xl shadow-black/5 dark:shadow-black/20;
+}
+
+/* ─── Liquid glass effect ─── */
+.liquid-glass {
+  @apply bg-white/60 dark:bg-white/5 backdrop-blur-2xl border border-white/50 dark:border-white/10;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.dark .liquid-glass {
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ─── Premium card ─── */
+.premium-card {
+  @apply bg-white dark:bg-surface-800 rounded-2xl border border-gray-200/60 dark:border-white/5 shadow-lg shadow-black/5 dark:shadow-black/30;
+}
+
+/* ─── Product card hover ─── */
+.product-card-hover {
+  transition: transform 300ms cubic-bezier(0.33, 1, 0.68, 1), box-shadow 300ms ease;
+}
+
+.product-card-hover:hover {
+  box-shadow:
+    0 20px 40px -12px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(202, 138, 4, 0.08);
+}
+
+.dark .product-card-hover:hover {
+  box-shadow:
+    0 20px 40px -12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(202, 138, 4, 0.15);
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-500 via-accent-500 to-primary-600 bg-clip-text text-transparent;
+}
+
+.gradient-text-gold {
+  @apply bg-gradient-to-r from-accent-400 via-accent-500 to-accent-600 bg-clip-text text-transparent;
+}
+
+/* ─── Animated gradient background ─── */
+.gradient-bg {
+  background: linear-gradient(-45deg, #4f46e5, #CA8A04, #6366f1, #b47903);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Premium glow effect ─── */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(202, 138, 4, 0.15), 0 0 60px rgba(202, 138, 4, 0.08);
+}
+
+.dark .glow-primary {
+  box-shadow: 0 0 20px rgba(202, 138, 4, 0.25), 0 0 60px rgba(202, 138, 4, 0.12);
+}
+
+/* ─── Shimmer animation for skeletons ─── */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton {
+  @apply relative overflow-hidden bg-gray-200 dark:bg-surface-700 rounded;
+}
+
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Page transition ─── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* ─── Marquee animation ─── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Float animation ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(1deg); }
+  66% { transform: translateY(-6px) rotate(-1deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ─── Floating Product Card (CSS-only, GPU-accelerated) ─── */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  33% { transform: translateY(-10px) rotate(0.5deg); }
+  66% { transform: translateY(-5px) rotate(-0.5deg); }
+}
+
+@keyframes floatCardEntrance {
+  from { opacity: 0; transform: translateY(30px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.floating-card {
+  will-change: transform;
+  animation: floatCardEntrance 0.8s cubic-bezier(0.33, 1, 0.68, 1) both,
+             floatCard var(--float-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s), var(--float-delay, 0s);
+}
+
+/* ─── Glow pulse ─── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(202, 138, 4, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(202, 138, 4, 0.3), 0 0 80px rgba(202, 138, 4, 0.1); }
+}
+
+.animate-glow {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ─── Spotlight (mouse-following gradient) ─── */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(202, 138, 4, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity 500ms;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── Text gradient animation ─── */
+@keyframes textGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-text {
+  background: linear-gradient(90deg, #CA8A04, #6366f1, #fbbf24, #CA8A04);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGradient 4s ease infinite;
+  will-change: background-position;
+}
+
+/* ─── Noise texture overlay (lightweight CSS, no SVG filter) ─── */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+  opacity: 0.4;
+}
+
+/* ─── Morphing Blob (CSS-only, GPU-accelerated) ─── */
+@keyframes morphBlob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  66% { border-radius: 40% 60% 50% 50% / 35% 55% 45% 65%; }
+}
+
+.morphing-blob {
+  animation: morphBlob 12s ease-in-out infinite;
+  will-change: border-radius;
+}
+
+/* ─── Reduce motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float,
+  .animate-glow,
+  .animated-gradient-text,
+  .gradient-bg,
+  .morphing-blob,
+  .floating-card {
+    animation: none !important;
+  }
+}
+
+/* ─── Performance: off-screen section optimization ─── */
+section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

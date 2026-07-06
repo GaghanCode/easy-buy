@@ -27,11 +27,6 @@ A full-stack ecommerce storefront built with Next.js 16 (App Router), MongoDB, a
 
 ## Getting started
 
-```bash
-npm install
-npm run dev
-```
-
 check it out here : easybuy-six.vercel.app
 
 ## Environment variables

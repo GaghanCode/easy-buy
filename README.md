@@ -1,4 +1,4 @@
-check it out here : easybuy-six.vercel.app
+
 
 # EasyBuy
 
@@ -32,7 +32,7 @@ npm install
 npm run dev
 ```
 
-App runs at http://localhost:3000.
+check it out here : easybuy-six.vercel.app
 
 ## Environment variables
 
